@@ -4,9 +4,11 @@
 
 <p align="center"><b>Ask an AI to make you a living wallpaper, and it builds it in Wallpaper Engine.</b><br>Made by <a href="https://github.com/HUNK2">HUNK2</a></p>
 
-![A lake at dusk with pine branches in front, made entirely by an AI agent](docs/images/hero.jpg)
+![Six wallpapers made by AI agents with this tool: a neon grid, a lake at dusk, 3D shapes, a ringed planet, flowing colours with a word, and a snowy lake](docs/images/gallery.jpg)
 
-You describe what you want ("a calm mountain lake that follows the time of day, with snow in winter"). The AI makes a real Wallpaper Engine project, opens it, looks at the result, fixes what's wrong, and hands it to you. You don't need to use the editor at all.
+You describe what you want, in your own words. The AI makes a real Wallpaper Engine project, opens it, looks at the result, fixes what's wrong, and hands it to you. You don't need to use the editor at all.
+
+Any style works: retro neon, calm nature, abstract colour, space, 3D, minimal text, your own photo brought to life. Every picture on this page was made by an AI using this tool.
 
 > An *MCP server* is a small add-on that gives an AI assistant (like Claude) new abilities. This one lets it make and test Wallpaper Engine wallpapers.
 
@@ -14,13 +16,24 @@ You describe what you want ("a calm mountain lake that follows the time of day, 
 
 ## What it can make
 
-### Whole landscapes that follow your clock
-Sky, sun, moon, stars, northern lights, a ringed planet, clouds, mountains, forests, water, fog, rain and snow, all painted live by the graphics card. Dawn, day, dusk and night change with the real time.
+### Its own graphics code
+The AI can write *shaders*, small programs that the graphics card runs for every pixel. That's how it makes things no ready-made effect can: a retro neon drive, flowing liquid colour, glass, ripples, glow.
+
+| "A synthwave sunset with a moving grid" | "Slow flowing colours with one calm word" |
+|---|---|
+| ![Neon sun over a moving grid](docs/images/neon.jpg) | ![Flowing colours](docs/images/liquid.gif) |
+
+### 3D, particles and effects
+Shapes, your own 3D models and coloured lights; particles like rain, sparks and magic; and all 47 of the app's ready-made effects.
+
+| "Glossy shapes slowly turning in coloured light" | "A ringed planet under northern lights" |
+|---|---|
+| ![3D shapes](docs/images/shapes.jpg) | ![A ringed planet](docs/images/space.jpg) |
+
+### Whole worlds that follow your clock
+Sky, sun, moon, stars, northern lights, planets, clouds, mountains, forests, water, fog, rain and snow. Dawn, day, dusk and night change with the real time, and the seasons can follow the calendar.
 
 ![The same wallpaper at dawn, day, dusk and night](docs/images/times-of-day.jpg)
-
-### Four seasons
-If you want, the world can follow the calendar: fresh green in spring, golden trees and fog in autumn, snow on the trees and mountains in winter.
 
 ![Spring, summer, autumn and winter](docs/images/seasons.jpg)
 
@@ -29,15 +42,10 @@ A card or circle shows the song that's playing, with its cover, title and bars t
 
 ![Four different worlds, three with a music display](docs/images/four-worlds.jpg)
 
-### It moves
-
-![Northern lights over a lake at night](docs/images/night.gif)
-
 ### And more
 - **Bring a picture to life.** Hair that sways, breathing, blinking, branches that move when your mouse brushes them.
 - **Give a flat photo real depth**, so it shifts in 3D as the mouse moves.
-- **3D objects and lights**, particles (rain, sparks, magic), and the app's 47 ready-made effects.
-- **Custom shaders.** The AI can write its own graphics code for glass, water ripples, glow and more.
+- **Web wallpapers** written in HTML and JavaScript, and video wallpapers.
 - **Settings for you.** Sliders, switches and colour pickers show up in Wallpaper Engine's own sidebar.
 
 ---
