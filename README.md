@@ -123,7 +123,7 @@ In Claude Desktop, put them in an `"env": { ... }` block next to `"args"`.
 
 ## Good to know
 
-- **Publishing is up to you.** The AI never uploads to the Steam Workshop or changes your desktop. If you publish something, use Wallpaper Engine's own upload form and fill in every field. This tool writes project files the way the editor does, which the developers don't officially support, so check their rules first.
+- **Publishing is up to you.** The AI never uploads to the Steam Workshop or changes your desktop. Before you publish anything, read [Publishing to the Workshop safely](#publishing-to-the-workshop-safely) below.
 - **It doesn't change Wallpaper Engine.** It reads the app's built-in effects and only writes inside its own `wallpapers` folder. With your OK, it can also add new folders to the app's own project folder, and it backs up a copy before updating it.
 - **Nothing is sent anywhere**, apart from reading the official Wallpaper Engine documentation website.
 - **Not supported yet:** animated 3D models, `.fbx` files and `.webm` videos inside scenes.
@@ -167,6 +167,36 @@ python tests/test_server.py
 The server is plain Python using the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), Pillow, NumPy and SciPy. It drives the app only through its [command line](https://help.wallpaperengine.io/en/functionality/cli.html) and its log file; nothing in the app was decompiled or modified.
 
 </details>
+
+## Publishing to the Workshop safely
+
+You can share wallpapers made with this tool on the Steam Workshop. Some mistakes there can get a Steam account **banned**, so follow these steps. They come from Wallpaper Engine's [official guide for AI assistants](https://docs.wallpaperengine.io/scene/ai-reference.md).
+
+### Never get banned: the hard rules
+- **Only publish from inside Wallpaper Engine**, with **Workshop → Share Wallpaper on Workshop** in the editor. Never upload with any other tool, script, steamcmd or the Steam website. This tool never uploads, and you shouldn't ask any AI to.
+- **Fill in all five publishing values**, with exactly one choice each: **Type, Age Rating, Genre, Resolution and Category**. A missing value or two of one kind (like two genres) can lead to a ban.
+- **Choose exactly one genre** and add nothing else to the tags.
+- **Set the age rating honestly.** A deliberately wrong rating can get the item removed and the account banned. Real violence and real sexual content aren't allowed at all.
+- **Only publish what you have the rights to.** Wallpapers drawn entirely by the tool are yours. If you gave the AI a picture, a song or a font, only publish it if you made it or have permission.
+
+### Best practice: let the editor save it first
+This tool writes project files directly, which Wallpaper Engine doesn't officially support. Turning it into a normal editor project before publishing removes that worry:
+
+1. Ask the AI to **copy the wallpaper into Wallpaper Engine** (the `send_to_editor` tool). It shows up in your library and in the editor's **Open** list.
+2. **Open it in the editor.** The editor saves its own version about 10 seconds after any change, on **File → Save**, and when you publish. It rewrites the project files in its own format, so afterwards it's an ordinary editor project.
+3. **Check that it still looks and works right** in the editor and on your desktop: settings, music, mouse and time of day.
+4. **Publish from the editor** and fill in the form.
+
+### Good to know
+- **The editor works on its own copy.** Changes you make in the editor don't go back to the tool's copy in the `wallpapers` folder. When the AI updates a copy in the editor's folder, it makes a backup first.
+- **Close the project in the editor before the AI changes it.** The editor overwrites the files with its own version, so changes made while the project is open get lost.
+- **Make variants with File → Save As**, never by copying a project folder in Explorer. A copied folder keeps the link to the old Workshop item, and publishing it overwrites that item.
+- **Keep it light.** A wallpaper runs all day, also on laptops on battery. The AI's checkup (`check_wallpaper`) shows what makes a wallpaper heavy.
+- **Read the app's own rules** before your first upload, under **Workshop → Workshop Rules** in Wallpaper Engine.
+- **AI-made wallpapers:** there's currently no Workshop rule against them and no required tag. Mentioning "made with AI" in the description is honest and avoids complaints.
+- **When in doubt, ask the developers** at info@wallpaperengine.io.
+
+---
 
 ## License
 
