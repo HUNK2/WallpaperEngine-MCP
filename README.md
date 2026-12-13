@@ -2,6 +2,8 @@
 
 **Ask an AI to make you a living wallpaper, and it builds it in Wallpaper Engine.**
 
+Made by [HUNK2](https://github.com/HUNK2).
+
 ![A lake at dusk with pine branches in front, made entirely by an AI agent](docs/images/hero.jpg)
 
 You describe what you want ("a calm mountain lake that follows the time of day, with snow in winter"). The AI makes a real Wallpaper Engine project, opens it, looks at the result, fixes what's wrong, and hands it to you. You don't need to use the editor at all.
@@ -66,7 +68,7 @@ You need:
 
 **1. Download this project** (green **Code** button → **Download ZIP**, then unzip it), or:
 ```
-git clone https://github.com/<your-name>/WallpaperEngine-MCP
+git clone https://github.com/HUNK2/WallpaperEngine-MCP
 ```
 
 **2. Install what it needs.** Open a terminal in the folder and run:
@@ -160,4 +162,4 @@ The server is plain Python using the [MCP Python SDK](https://github.com/modelco
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 [HUNK2](https://github.com/HUNK2). If you use or share it, please keep the credit.
