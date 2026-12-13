@@ -1,8 +1,8 @@
-# WallpaperEngine-MCP
+<p align="center"><img src="docs/images/logo.png" width="140" alt="WallpaperEngine-MCP logo"></p>
 
-**Ask an AI to make you a living wallpaper, and it builds it in Wallpaper Engine.**
+<h1 align="center">WallpaperEngine-MCP</h1>
 
-Made by [HUNK2](https://github.com/HUNK2).
+<p align="center"><b>Ask an AI to make you a living wallpaper, and it builds it in Wallpaper Engine.</b><br>Made by <a href="https://github.com/HUNK2">HUNK2</a></p>
 
 ![A lake at dusk with pine branches in front, made entirely by an AI agent](docs/images/hero.jpg)
 
