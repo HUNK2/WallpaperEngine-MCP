@@ -1,0 +1,7 @@
+# wallpapers you make, clips, history and the docs cache stay on your computer
+wallpapers/
+private/
+__pycache__/
+*.pyc
+.venv/
+.mcp.json

@@ -1,0 +1,5 @@
+mcp>=1.30
+Pillow>=11
+numpy>=2
+scipy>=1.13
+pydantic>=2.7

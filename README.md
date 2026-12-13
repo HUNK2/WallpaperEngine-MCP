@@ -1,0 +1,163 @@
+# WallpaperEngine-MCP
+
+**Ask an AI to make you a living wallpaper, and it builds it in Wallpaper Engine.**
+
+![A lake at dusk with pine branches in front, made entirely by an AI agent](docs/images/hero.jpg)
+
+You describe what you want ("a calm mountain lake that follows the time of day, with snow in winter"). The AI makes a real Wallpaper Engine project, opens it, looks at the result, fixes what's wrong, and hands it to you. You don't need to use the editor at all.
+
+> An *MCP server* is a small add-on that gives an AI assistant (like Claude) new abilities. This one lets it make and test Wallpaper Engine wallpapers.
+
+---
+
+## What it can make
+
+### Whole landscapes that follow your clock
+Sky, sun, moon, stars, northern lights, a ringed planet, clouds, mountains, forests, water, fog, rain and snow, all painted live by the graphics card. Dawn, day, dusk and night change with the real time.
+
+![The same wallpaper at dawn, day, dusk and night](docs/images/times-of-day.jpg)
+
+### Four seasons
+If you want, the world can follow the calendar: fresh green in spring, golden trees and fog in autumn, snow on the trees and mountains in winter.
+
+![Spring, summer, autumn and winter](docs/images/seasons.jpg)
+
+### Music that the wallpaper can see
+A card or circle shows the song that's playing, with its cover, title and bars that move to the beat. When nothing is playing it turns into a quiet clock.
+
+![Four different worlds, three with a music display](docs/images/four-worlds.jpg)
+
+### It moves
+
+![Northern lights over a lake at night](docs/images/night.gif)
+
+### And more
+- **Bring a picture to life.** Hair that sways, breathing, blinking, branches that move when your mouse brushes them.
+- **Give a flat photo real depth**, so it shifts in 3D as the mouse moves.
+- **3D objects and lights**, particles (rain, sparks, magic), and the app's 47 ready-made effects.
+- **Custom shaders.** The AI can write its own graphics code for glass, water ripples, glow and more.
+- **Settings for you.** Sliders, switches and colour pickers show up in Wallpaper Engine's own sidebar.
+
+---
+
+## How the AI checks its own work
+
+This is what makes the results good instead of "close enough". The AI doesn't guess. It can:
+
+| | |
+|---|---|
+| 👀 **See it** | Open the wallpaper in a real window and look at screenshots and close-ups |
+| ⏩ **Fast-forward time** | See how it looks hours or days later, at any time of day |
+| 🎵 **Fake the music and mouse** | Test with a made-up song and a moving mouse (your real music is never used or shown) |
+| 🩺 **Get a checkup** | Find missing files, broken code, settings that do nothing, and what makes it slow, in about a second |
+| 🔧 **Understand errors** | Every error says where it came from and how to fix it |
+| ↩️ **Undo** | Every change is recorded and can be undone |
+| 🔍 **Look inside** | Hide or solo layers, see what an effect is doing, read what scripts print, measure how heavy each layer is |
+
+---
+
+## Setup
+
+You need:
+- **Windows** with **[Wallpaper Engine](https://store.steampowered.com/app/431960/Wallpaper_Engine/)** installed (it must be running to preview wallpapers)
+- **[Python 3.11 or newer](https://www.python.org/downloads/)**
+- An AI app that supports MCP, such as **[Claude Desktop](https://claude.ai/download)** or **Claude Code**
+- *Optional:* [Node.js](https://nodejs.org/), so the checkup can also catch typing mistakes in scripts
+
+**1. Download this project** (green **Code** button → **Download ZIP**, then unzip it), or:
+```
+git clone https://github.com/<your-name>/WallpaperEngine-MCP
+```
+
+**2. Install what it needs.** Open a terminal in the folder and run:
+```
+pip install -r requirements.txt
+```
+
+**3. Connect it to your AI.**
+
+*Claude Code:*
+```
+claude mcp add wallpaper-engine -- python "C:\path\to\WallpaperEngine-MCP\wallpaper_mcp\server.py"
+```
+
+*Claude Desktop:* open **Settings → Developer → Edit Config** and add:
+```json
+{
+  "mcpServers": {
+    "wallpaper-engine": {
+      "command": "python",
+      "args": ["C:\\path\\to\\WallpaperEngine-MCP\\wallpaper_mcp\\server.py"]
+    }
+  }
+}
+```
+Replace `C:\path\to` with where you put the folder, then restart the app.
+
+**4. Ask for a wallpaper.** For example:
+> Make me a calm wallpaper of a lake at night with northern lights. Keep it subtle. Show it to me, then copy it into Wallpaper Engine.
+
+Wallpapers are saved in the `wallpapers` folder. When you like one, the AI can copy it into Wallpaper Engine so it shows up in your library and in the editor.
+
+### If Wallpaper Engine isn't in the usual place
+If you installed Steam somewhere else, tell the server where the app is before starting it:
+
+| Setting | What it is | Default |
+|---|---|---|
+| `WALLPAPER_ENGINE_DIR` | Wallpaper Engine's folder | `C:\Program Files (x86)\Steam\steamapps\common\wallpaper_engine` |
+| `WALLPAPER_PROJECTS_DIR` | Where new wallpapers are made | `wallpapers` in this folder |
+
+In Claude Desktop, put them in an `"env": { ... }` block next to `"args"`.
+
+---
+
+## Good to know
+
+- **Publishing is up to you.** The AI never uploads to the Steam Workshop or changes your desktop. If you publish something, use Wallpaper Engine's own upload form and fill in every field. This tool writes project files the way the editor does, which the developers don't officially support, so check their rules first.
+- **It doesn't change Wallpaper Engine.** It reads the app's built-in effects and only writes inside its own `wallpapers` folder. With your OK, it can also add new folders to the app's own project folder, and it backs up a copy before updating it.
+- **Nothing is sent anywhere**, apart from reading the official Wallpaper Engine documentation website.
+- **Not supported yet:** animated 3D models, `.fbx` files and `.webm` videos inside scenes.
+
+This is an unofficial fan project. It isn't made by or affiliated with the makers of Wallpaper Engine.
+
+---
+
+<details>
+<summary><b>For developers: all 40 tools</b></summary>
+
+| Tools | What they do |
+|---|---|
+| `create_wallpaper`, `get_wallpaper` | Make and read projects: 2D scene, 3D scene, web page or video |
+| `check_wallpaper` | A full checkup without opening the app, with a fix for each finding |
+| `change_history` | Every change, line by line, and going back to before any step |
+| `build_world` | A whole landscape from matching parts, with the time of day and optionally the seasons |
+| `split_picture`, `add_living_picture` | Cut a picture into parts and bring them to life with bones |
+| `add_depth_picture` | Real depth for a flat picture |
+| `add_music_stage` | The song that's playing, in the cover's colours |
+| `preview_wallpaper` | Real screenshots, close-ups, clips and every error from the app |
+| `test_wallpaper` | A silent test copy: later times, fake mouse, clicks and music, hide/solo, effect buffers, `console.log`, load per layer |
+| `add_image_layer`, `add_text_layer`, `add_color_layer`, `add_sound_layer`, `add_adjustment_layer` | Add layers (images take `.mp4` too) |
+| `add_model_layer`, `add_light` | 3D shapes, `.obj`, `.glb`, `.gltf`, and lights |
+| `browse_catalog` | The app's effects, presets and particle parts |
+| `add_preset`, `write_particle_system` | Ready-made or custom particles |
+| `set_effect`, `write_custom_effect` | Use an effect, or write a shader, also in several passes |
+| `update_layer`, `group_layers`, `duplicate_layer`, `add_layer`, `update_scene` | Move, restyle, reorder, group and copy layers |
+| `remove` | Remove a layer, effect, setting or file |
+| `animate_setting`, `set_layer_script`, `set_music_response` | Keyframes, scripts, or following the sound |
+| `add_user_setting` | Controls in the app's sidebar |
+| `read_file`, `write_file`, `edit_json`, `import_file` | Edit a project's files directly |
+| `search_reference`, `read_reference` | The official docs and the app's own examples |
+| `send_to_editor` | Copy a wallpaper into Wallpaper Engine's project folder |
+
+Run the tests (Wallpaper Engine must be installed):
+```
+python tests/test_server.py
+```
+
+The server is plain Python using the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), Pillow, NumPy and SciPy. It drives the app only through its [command line](https://help.wallpaperengine.io/en/functionality/cli.html) and its log file; nothing in the app was decompiled or modified.
+
+</details>
+
+## License
+
+[MIT](LICENSE)
